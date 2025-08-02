@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>Alumnos</title></head>
+<body>
+    <h1>Listado de Alumnos</h1>
+    <a href="/agregar">Agregar Alumno</a>
+    <table border="1" cellpadding="5">
+        <tr><th>ID</th><th>Nombre</th><th>Apellido</th><th>Edad</th><th>Acciones</th></tr>
+        {% for a in alumnos %}
+        <tr>
+            <td>{{ a[0] }}</td>
+            <td>{{ a[1] }}</td>
+            <td>{{ a[2] }}</td>
+            <td>{{ a[3] }}</td>
+            <td>
+                <a href="/editar/{{ a[0] }}">Editar</a> |
+                <a href="/eliminar/{{ a[0] }}">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
